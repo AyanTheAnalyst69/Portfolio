@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Lexend:wght@500;600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      scroll-behavior: smooth;
+    }
+    .project-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px -10px rgba(124, 58, 237, 0.3);
+    }
+    .modal-overlay {
+      backdrop-filter: blur(12px);
+      transition: all 0.3s ease-out;
+    }
+    .vibrant-glow {
+      box-shadow: 0 0 20px rgba(124, 58, 237, 0.5);
+    }
+    .glass-card {
+      background: rgba(45, 52, 73, 0.4);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(210, 187, 255, 0.1);
+    }
+  </style>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-background": "#dae2fd",
+            "on-surface-variant": "#ccc3d8",
+            "primary-fixed-dim": "#d2bbff",
+            "secondary-container": "#03b5d3",
+            "tertiary": "#4edea3",
+            "inverse-surface": "#dae2fd",
+            "outline-variant": "#4a4455",
+            "on-tertiary-fixed": "#002113",
+            "secondary-fixed-dim": "#4cd7f6",
+            "inverse-primary": "#732ee4",
+            "primary": "#d2bbff",
+            "outline": "#958da1",
+            "on-surface": "#dae2fd",
+            "on-secondary": "#003640",
+            "on-error-container": "#ffdad6",
+            "tertiary-fixed-dim": "#4edea3",
+            "secondary-fixed": "#acedff",
+            "on-tertiary": "#003824",
+            "surface-container": "#171f33",
+            "surface-container-high": "#222a3d",
+            "error": "#ffb4ab",
+            "tertiary-fixed": "#6ffbbe",
+            "on-tertiary-fixed-variant": "#005236",
+            "primary-fixed": "#eaddff",
+            "surface-dim": "#0b1326",
+            "surface-container-low": "#131b2e",
+            "on-secondary-fixed-variant": "#004e5c",
+            "background": "#0b1326",
+            "primary-container": "#7c3aed",
+            "surface-bright": "#31394d",
+            "inverse-on-surface": "#283044",
+            "secondary": "#4cd7f6",
+            "on-secondary-container": "#00424e",
+            "surface-container-lowest": "#060e20",
+            "on-tertiary-container": "#76ffc2",
+            "on-primary": "#3f008e",
+            "tertiary-container": "#007650",
+            "on-secondary-fixed": "#001f26",
+            "on-primary-fixed-variant": "#5a00c6",
+            "surface-variant": "#2d3449",
+            "surface": "#0b1326",
+            "error-container": "#93000a",
+            "on-primary-fixed": "#25005a",
+            "surface-tint": "#d2bbff",
+            "on-primary-container": "#ede0ff",
+            "surface-container-highest": "#2d3449",
+            "on-error": "#690005"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "xs": "8px",
+            "xl": "80px",
+            "lg": "48px",
+            "container-max": "1280px",
+            "gutter": "24px",
+            "sm": "16px",
+            "md": "24px",
+            "base": "4px"
+          },
+          "fontFamily": {
+            "body-md": ["Inter"],
+            "mono-data": ["Inter"],
+            "body-lg": ["Inter"],
+            "h1": ["Lexend"],
+            "h3": ["Lexend"],
+            "label-caps": ["Inter"],
+            "h2": ["Lexend"],
+            "metric-val": ["Lexend"]
+          },
+          "fontSize": {
+            "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+            "mono-data": ["14px", {"lineHeight": "1", "letterSpacing": "-0.01em", "fontWeight": "500"}],
+            "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+            "h1": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "h3": ["24px", {"lineHeight": "1.3", "letterSpacing": "0em", "fontWeight": "500"}],
+            "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "700"}],
+            "h2": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+            "metric-val": ["36px", {"lineHeight": "1", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+          }
+        },
+      },
+    }
+  </script>
+</head>
+<body class="bg-background text-on-background">
+<!-- Navigation -->
+<nav class="bg-surface/80 backdrop-blur-md sticky top-0 z-50 border-b border-outline-variant">
+<div class="flex justify-between items-center w-full px-gutter max-w-container-max mx-auto h-16">
+<div class="font-h3 text-h3 font-bold text-primary">Al Rayan Umer</div>
+<div class="hidden md:flex items-center gap-md">
+<a class="text-on-surface-variant font-body-md hover:text-primary transition-colors duration-200" href="#projects">Projects</a>
+<a class="text-on-surface-variant font-body-md hover:text-primary transition-colors duration-200" href="#skills">Skills</a>
+<a class="text-on-surface-variant font-body-md hover:text-primary transition-colors duration-200" href="#experience">Experience</a>
+<a class="text-on-surface-variant font-body-md hover:text-primary transition-colors duration-200" href="#contact">Contact</a>
+</div>
+<button class="bg-primary-container text-on-primary-container font-label-caps px-md py-sm rounded-xl hover:bg-primary transition-all active:scale-95 shadow-lg vibrant-glow">
+      DOWNLOAD RESUME
+    </button>
+</div>
+</nav>
+<!-- Hero Section -->
+<header class="max-w-container-max mx-auto px-gutter py-xl flex flex-col md:flex-row items-center gap-xl">
+<div class="md:w-3/5">
+<div class="inline-block px-sm py-1 bg-primary/10 text-primary rounded-full font-label-caps text-[10px] mb-md uppercase tracking-widest border border-primary/20">
+      Data Analyst &amp; Strategist
+    </div>
+<h1 class="font-h1 text-h1 text-on-surface mb-md">
+      Al Rayan Umer: Turning complex data into clear <span class="text-secondary">business decisions.</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-lg">
+      5+ years experience in Python, SQL, and BI tools. Specializing in high-impact dashboards that bridge the gap between technical metrics and executive clarity.
+    </p>
+<div class="flex flex-wrap gap-md">
+<button class="bg-primary-container text-on-primary-container px-lg py-sm rounded-xl font-h3 hover:shadow-lg transition-shadow active:scale-[0.98]">
+        View Projects
+      </button>
+<button class="border border-secondary text-secondary px-lg py-sm rounded-xl font-h3 hover:bg-secondary/5 transition-colors active:scale-[0.98]">
+        Let's Talk
+      </button>
+</div>
+</div>
+<!-- Live Analytics Preview Widget -->
+<div class="md:w-2/5 w-full">
+<div class="glass-card p-lg rounded-xl shadow-2xl">
+<div class="flex justify-between items-center mb-md">
+<span class="font-label-caps text-on-surface-variant uppercase tracking-wider">Real-time Performance</span>
+<span class="flex items-center text-tertiary gap-xs font-mono-data font-bold">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">trending_up</span>
+          +12.4%
+        </span>
+</div>
+<div class="grid grid-cols-2 gap-md mb-lg">
+<div>
+<p class="font-label-caps text-on-surface-variant mb-1">ACCURACY</p>
+<h3 class="font-metric-val text-metric-val text-primary">99.8%</h3>
+</div>
+<div>
+<p class="font-label-caps text-on-surface-variant mb-1">EFFICIENCY</p>
+<h3 class="font-metric-val text-metric-val text-secondary">42ms</h3>
+</div>
+</div>
+<!-- Mock Sparkline/Chart -->
+<div class="h-32 w-full bg-surface-container-low/50 rounded flex items-end gap-1 p-2">
+<div class="flex-1 bg-primary/40 rounded-t-sm h-1/2"></div>
+<div class="flex-1 bg-secondary/60 rounded-t-sm h-3/4"></div>
+<div class="flex-1 bg-primary/50 rounded-t-sm h-2/3"></div>
+<div class="flex-1 bg-secondary/80 rounded-t-sm h-5/6"></div>
+<div class="flex-1 bg-primary rounded-t-sm h-full"></div>
+<div class="flex-1 bg-secondary opacity-90 rounded-t-sm h-4/5"></div>
+<div class="flex-1 bg-primary opacity-70 rounded-t-sm h-2/3"></div>
+<div class="flex-1 bg-secondary opacity-50 rounded-t-sm h-1/2"></div>
+</div>
+</div>
+</div>
+</header>
+<!-- Projects Section -->
+<section class="bg-surface-container-low py-xl" id="projects">
+<div class="max-w-container-max mx-auto px-gutter">
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-xl gap-md">
+<div>
+<h2 class="font-h2 text-h2 text-primary mb-xs">Selected Projects</h2>
+<p class="font-body-md text-on-surface-variant">Analytical case studies with significant business impact.</p>
+</div>
+<span class="font-label-caps text-secondary font-bold tracking-widest bg-secondary/10 px-3 py-1 rounded">N = 09 CASE STUDIES</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg">
+<!-- Project Card 1 -->
+<div class="project-card bg-surface-container-high border border-outline-variant/30 rounded-xl overflow-hidden group transition-all duration-300 cursor-pointer" onclick="openModal('nyc-taxi')">
+<div class="h-56 bg-surface-container-highest relative overflow-hidden">
+<img class="w-full h-full object-cover grayscale opacity-60 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-500 scale-100 group-hover:scale-105" data-alt="NYC Taxi Heatmap" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTVTJzsEux0xd7_Ev3mCxVQIM5RS6vVLhZP3bhZLcNwB33VKpN_EWoc7b8kgmbeDplc06Qe3DzQazxHgQ8IPPXDCMyogToJz_lQdjRwmVoDlByI97bG_HkxoMlY2Ol6Xf9qSbPlA60WdtDRoEwx-rFJapvb0XsE7clLVLcQoM1JkP0DHvBCtL4jmbcpnSvJv2a8WcxhvR99ibO8Lvf-YjaFhlOn9A7GbqB1YqTMc8BwdO2BuVgbwUa61mXV0AjBCHeZky2OHyNgQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+<div class="p-lg">
+<div class="flex gap-xs mb-md">
+<span class="bg-primary/20 text-primary font-label-caps text-[10px] px-2 py-1 rounded">PYTHON</span>
+<span class="bg-primary/20 text-primary font-label-caps text-[10px] px-2 py-1 rounded">PANDAS</span>
+</div>
+<h3 class="font-h3 text-h3 mb-xs text-on-surface group-hover:text-primary transition-colors">NYC Taxi Analysis</h3>
+<p class="font-body-md text-on-surface-variant mb-lg line-clamp-2">Optimized route efficiency resulting in a 12% reduction in average trip duration through geospatial modeling.</p>
+<div class="flex items-center text-primary font-label-caps gap-1 opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 transition-all">
+<span>VIEW CASE STUDY</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</div>
+</div>
+</div>
+<!-- Project Card 2 -->
+<div class="project-card bg-surface-container-high border border-outline-variant/30 rounded-xl overflow-hidden group transition-all duration-300 cursor-pointer" onclick="openModal('ecommerce')">
+<div class="h-56 bg-surface-container-highest relative overflow-hidden">
+<img class="w-full h-full object-cover grayscale opacity-60 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-500 scale-100 group-hover:scale-105" data-alt="E-commerce Analytics" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1WAV3WXFeZEgXlXU7Gc0-xJrCNJVmE3iRbd4nEbA-Z-y4jE7MtoLOgnUCzsNkwwKyZ31IsQ3IMp0c3W6jBAR-rgtGP18h45CWbD-yeAQaGzdnZ5tqZ5UQVr8x_khkMTQ-_Mx5_WrSlsYeaj3x3rOO7tmwnTkOMJ2PZ02Jw-NGyZ_qzHeHs-GKIMdaZaOaxs2x5QIw9EldwnIaAARbcWZNfHEVCzUcxekQ1eO8AZim2aKdnYpl7CPtL5uvt995fMQGPLO09NXlPw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+<div class="p-lg">
+<div class="flex gap-xs mb-md">
+<span class="bg-primary/20 text-primary font-label-caps text-[10px] px-2 py-1 rounded">POWER BI</span>
+<span class="bg-primary/20 text-primary font-label-caps text-[10px] px-2 py-1 rounded">SQL</span>
+</div>
+<h3 class="font-h3 text-h3 mb-xs text-on-surface group-hover:text-primary transition-colors">E-Commerce Sales</h3>
+<p class="font-body-md text-on-surface-variant mb-lg line-clamp-2">Developed automated reporting that identified $200k in missed revenue opportunities across regional clusters.</p>
+<div class="flex items-center text-primary font-label-caps gap-1 opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 transition-all">
+<span>VIEW CASE STUDY</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</div>
+</div>
+</div>
+<!-- Project Card 3 -->
+<div class="project-card bg-surface-container-high border border-outline-variant/30 rounded-xl overflow-hidden group transition-all duration-300 cursor-pointer" onclick="openModal('stock')">
+<div class="h-56 bg-surface-container-highest relative overflow-hidden">
+<img class="w-full h-full object-cover grayscale opacity-60 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-500 scale-100 group-hover:scale-105" data-alt="Stock Analysis" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_V9xjt-TC46yKTmGnVwjiNxAQwVxKFw76t7kO9TZWmTBHJSvJlp1HkTxq7FSGbKY7ValnUo1qgNBM8ncG3K7ZQe7kODCEO0YxsIsfq8mYKiwXRbbloPnM36HVR6sHiIZ03Wz1uuGk-OMvBXOwOO24rD9Y7k5dEDdLhK2oPAHGXqt679VERMuLFmhQ4RT2pHfHoNmxwPaVBN368fHgWLrejSxybFytXVVgortYGhOnK7E_vhNdKCUp7M0ekZcDrUsnkKTQIAAyEw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+<div class="p-lg">
+<div class="flex gap-xs mb-md">
+<span class="bg-primary/20 text-primary font-label-caps text-[10px] px-2 py-1 rounded">R</span>
+<span class="bg-primary/20 text-primary font-label-caps text-[10px] px-2 py-1 rounded">TIME-SERIES</span>
+</div>
+<h3 class="font-h3 text-h3 mb-xs text-on-surface group-hover:text-primary transition-colors">Stock Market Analysis</h3>
+<p class="font-body-md text-on-surface-variant mb-lg line-clamp-2">Built a predictive volatility model with an 84% accuracy rate for major index movements.</p>
+<div class="flex items-center text-primary font-label-caps gap-1 opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 transition-all">
+<span>VIEW CASE STUDY</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Skills Section -->
+<section class="py-xl max-w-container-max mx-auto px-gutter" id="skills">
+<div class="mb-xl">
+<h2 class="font-h2 text-h2 text-primary mb-xs">Technical Arsenal</h2>
+<p class="font-body-md text-on-surface-variant">Precision tools for high-fidelity data transformation.</p>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-md">
+<!-- Languages -->
+<div class="p-lg border border-outline-variant/30 rounded-xl bg-surface-container hover:border-primary/50 transition-colors">
+<h4 class="font-label-caps text-on-surface-variant mb-md uppercase tracking-wider">Languages</h4>
+<div class="flex flex-wrap gap-xs">
+<span class="px-3 py-1 bg-primary/10 text-primary rounded-full font-label-caps text-[11px]">Python</span>
+<span class="px-3 py-1 bg-primary/10 text-primary rounded-full font-label-caps text-[11px]">SQL</span>
+<span class="px-3 py-1 bg-primary/10 text-primary rounded-full font-label-caps text-[11px]">R</span>
+<span class="px-3 py-1 bg-primary/10 text-primary rounded-full font-label-caps text-[11px]">JavaScript</span>
+</div>
+</div>
+<!-- Visualization -->
+<div class="p-lg border border-outline-variant/30 rounded-xl bg-surface-container hover:border-primary/50 transition-colors">
+<h4 class="font-label-caps text-on-surface-variant mb-md uppercase tracking-wider">Visualization</h4>
+<div class="flex flex-wrap gap-xs">
+<span class="px-3 py-1 bg-primary/10 text-primary rounded-full font-label-caps text-[11px]">Power BI</span>
+<span class="px-3 py-1 bg-primary/10 text-primary rounded-full font-label-caps text-[11px]">Tableau</span>
+<span class="px-3 py-1 bg-primary/10 text-primary rounded-full font-label-caps text-[11px]">Matplotlib</span>
+<span class="px-3 py-1 bg-primary/10 text-primary rounded-full font-label-caps text-[11px]">D3.js</span>
+</div>
+</div>
+<!-- Processing -->
+<div class="p-lg border border-outline-variant/30 rounded-xl bg-surface-container hover:border-primary/50 transition-colors">
+<h4 class="font-label-caps text-on-surface-variant mb-md uppercase tracking-wider">Processing</h4>
+<div class="flex flex-wrap gap-xs">
+<span class="px-3 py-1 bg-primary/10 text-primary rounded-full font-label-caps text-[11px]">Pandas</span>
+<span class="px-3 py-1 bg-primary/10 text-primary rounded-full font-label-caps text-[11px]">NumPy</span>
+<span class="px-3 py-1 bg-primary/10 text-primary rounded-full font-label-caps text-[11px]">Spark</span>
+<span class="px-3 py-1 bg-primary/10 text-primary rounded-full font-label-caps text-[11px]">Airflow</span>
+</div>
+</div>
+<!-- Infrastructure -->
+<div class="p-lg border border-outline-variant/30 rounded-xl bg-surface-container hover:border-primary/50 transition-colors">
+<h4 class="font-label-caps text-on-surface-variant mb-md uppercase tracking-wider">Infrastructure</h4>
+<div class="flex flex-wrap gap-xs">
+<span class="px-3 py-1 bg-primary/10 text-primary rounded-full font-label-caps text-[11px]">AWS</span>
+<span class="px-3 py-1 bg-primary/10 text-primary rounded-full font-label-caps text-[11px]">Google Cloud</span>
+<span class="px-3 py-1 bg-primary/10 text-primary rounded-full font-label-caps text-[11px]">Snowflake</span>
+<span class="px-3 py-1 bg-primary/10 text-primary rounded-full font-label-caps text-[11px]">Docker</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Experience & Certifications -->
+<section class="bg-surface-container-lowest py-xl border-y border-outline-variant/30" id="experience">
+<div class="max-w-container-max mx-auto px-gutter grid grid-cols-1 lg:grid-cols-2 gap-xl">
+<!-- Experience Column -->
+<div>
+<h2 class="font-h2 text-h2 text-primary mb-xl">Professional History</h2>
+<div class="relative border-l-2 border-primary/40 pl-lg ml-xs space-y-xl">
+<div class="relative">
+<div class="absolute -left-[33px] top-1 w-4 h-4 rounded-full bg-primary border-4 border-surface-container-lowest shadow-[0_0_10px_rgba(210,187,255,0.5)]"></div>
+<p class="font-label-caps text-primary mb-1 font-bold">2021 — PRESENT</p>
+<h3 class="font-h3 text-h3 text-on-surface">Freelance Data Analyst</h3>
+<p class="font-body-md text-on-surface-variant font-bold mb-md">Upwork (Top Rated Plus)</p>
+<ul class="space-y-md font-body-md text-on-surface-variant">
+<li class="flex gap-sm">
+<span class="material-symbols-outlined text-tertiary text-[20px]">check_circle</span>
+              Completed 150+ analytics projects for international clients in FinTech, Retail, and Healthcare.
+            </li>
+<li class="flex gap-sm">
+<span class="material-symbols-outlined text-tertiary text-[20px]">check_circle</span>
+              Maintained a 100% Job Success Score while delivering end-to-end data pipelines and stakeholder-ready dashboards.
+            </li>
+</ul>
+</div>
+</div>
+</div>
+<!-- Certifications Column (Reordered) -->
+<div>
+<h2 class="font-h2 text-h2 text-primary mb-xl">Certifications</h2>
+<div class="space-y-md">
+<!-- Google Data Analytics (1st) -->
+<div class="p-lg border border-outline-variant/30 bg-surface-container-low rounded-xl flex items-center gap-md hover:bg-surface-container transition-colors group">
+<div class="w-16 h-16 bg-surface-container-highest rounded-lg flex items-center justify-center shrink-0 border border-outline-variant/20 group-hover:border-primary/50 transition-colors">
+<span class="material-symbols-outlined text-primary text-[32px]">verified</span>
+</div>
+<div>
+<h4 class="font-h3 text-h3 text-on-surface">Google Data Analytics</h4>
+<p class="font-body-md text-on-surface-variant">Professional Certificate (Coursera)</p>
+</div>
+</div>
+<!-- Completed Master Classes in MS Excel (2nd) -->
+<div class="p-lg border border-outline-variant/30 bg-surface-container-low rounded-xl flex items-center gap-md hover:bg-surface-container transition-colors group">
+<div class="w-16 h-16 bg-surface-container-highest rounded-lg flex items-center justify-center shrink-0 border border-outline-variant/20 group-hover:border-primary/50 transition-colors">
+<span class="material-symbols-outlined text-primary text-[32px]">school</span>
+</div>
+<div>
+<h4 class="font-h3 text-h3 text-on-surface">Completed Master Classes in MS Excel</h4>
+<p class="font-body-md text-on-surface-variant">Advanced Data Visualization &amp; Analysis</p>
+</div>
+</div>
+<!-- Certification in Power BI (3rd) -->
+<div class="p-lg border-2 border-primary/40 bg-primary/5 rounded-xl flex items-center gap-md hover:bg-primary/10 transition-all shadow-sm group">
+<div class="w-16 h-16 bg-primary text-on-primary rounded-lg flex items-center justify-center shrink-0 shadow-lg vibrant-glow">
+<span class="material-symbols-outlined text-[32px]">workspace_premium</span>
+</div>
+<div>
+<h4 class="font-h3 text-h3 text-on-surface">Certification in Power BI</h4>
+<p class="font-body-md text-primary font-bold">Microsoft Certified: Data Analyst Associate</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact Section -->
+<section class="py-xl" id="contact">
+<div class="max-w-container-max mx-auto px-gutter">
+<div class="bg-surface-container border border-outline-variant/30 text-on-surface rounded-xl p-xl flex flex-col md:flex-row justify-between items-center gap-xl text-center md:text-left shadow-2xl relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-primary/10 to-transparent pointer-events-none"></div>
+<div class="relative z-10">
+<h2 class="font-h1 text-h1 mb-md">Let's turn your data into <span class="text-secondary">decisions.</span></h2>
+<p class="font-body-lg text-on-surface-variant max-w-xl">Currently open to consulting projects and high-impact full-time roles in data strategy.</p><p class="font-body-md text-primary mt-2 font-mono-data">ayan.analyst@gmail.com</p>
+</div>
+<div class="flex flex-col gap-md shrink-0 w-full md:w-auto relative z-10">
+<a class="bg-primary text-on-primary font-h3 py-md px-xl rounded-xl text-center hover:bg-primary/90 transition-all shadow-lg vibrant-glow" href="mailto:ayan.analyst@gmail.com">
+          Email Al Rayan
+        </a>
+<a class="border border-outline-variant text-on-surface font-h3 py-md px-xl rounded-xl text-center hover:bg-white/5 transition-all" href="#">
+          LinkedIn Profile
+        </a>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="w-full py-xl px-gutter max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-center gap-md border-t border-outline-variant/30">
+<div class="font-h3 text-h3 font-bold text-primary">Al Rayan.</div>
+<div class="text-on-surface-variant font-body-md text-center md:text-left">
+    © 2024 Al Rayan Umer. Built for Analytical Precision.
+  </div>
+<div class="flex gap-md">
+<a class="font-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">LINKEDIN</a>
+<a class="font-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">GITHUB</a>
+<a class="font-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">TWITTER</a>
+<a class="font-label-caps text-on-surface-variant hover:text-primary transition-colors" href="mailto:ayan.analyst@gmail.com">EMAIL: ayan.analyst@gmail.com</a>
+</div>
+</footer>
+<!-- Project Detail Modal -->
+<div class="fixed inset-0 z-[100] hidden flex items-center justify-center p-gutter" id="projectModal">
+<div class="modal-overlay absolute inset-0 bg-background/80" onclick="closeModal()"></div>
+<div class="bg-surface-container-high w-full max-w-2xl rounded-2xl shadow-2xl relative z-10 overflow-hidden transform transition-all scale-95 opacity-0 border border-outline-variant/30" id="modalContent">
+<button class="absolute top-4 right-4 w-10 h-10 flex items-center justify-center rounded-full bg-surface-container-highest hover:bg-primary hover:text-on-primary transition-colors" onclick="closeModal()">
+<span class="material-symbols-outlined">close</span>
+</button>
+<div class="p-lg">
+<h2 class="font-h2 text-h2 text-primary mb-md" id="modalTitle">Project Details</h2>
+<div class="space-y-lg">
+<div>
+<h4 class="font-label-caps text-secondary uppercase font-bold mb-2">The Problem</h4>
+<p class="font-body-md text-on-surface-variant" id="modalProblem">Detailed description of the challenges faced.</p>
+</div>
+<div>
+<h4 class="font-label-caps text-secondary uppercase font-bold mb-2">The Solution</h4>
+<p class="font-body-md text-on-surface-variant" id="modalSolution">Explanation of the methodology and technical approach taken.</p>
+</div>
+<div>
+<h4 class="font-label-caps text-secondary uppercase font-bold mb-2">Technical Impact</h4>
+<p class="font-body-md text-on-surface-variant" id="modalImpact">Measurable outcomes and business value delivered.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+  const projectData = {
+    'nyc-taxi': {
+      title: 'NYC Taxi Analysis',
+      problem: 'High urban congestion was causing unpredictable trip durations and inefficient routing for major fleet operators in Manhattan.',
+      solution: 'Developed a geospatial Python model using Folium and Pandas to analyze 10M+ trip records, identifying bottleneck zones and peak demand patterns.',
+      impact: 'Successfully reduced average trip duration by 12% across modeled routes and improved driver revenue by 8% through demand forecasting.'
+    },
+    'ecommerce': {
+      title: 'E-Commerce Sales Optimization',
+      problem: 'A multi-regional retailer suffered from manual reporting lag, leading to slow reactions to inventory turnover and pricing trends.',
+      solution: 'Architected an automated Power BI dashboard integrated with a SQL Server backend to provide near real-time visibility into sales funnels and SKU performance.',
+      impact: 'Identified $200k in missed revenue opportunities within 3 months and reduced reporting turnaround time from 3 days to 5 minutes.'
+    },
+    'stock': {
+      title: 'Stock Market Volatility Model',
+      problem: 'Investors struggled to hedge risks during high-volatility windows due to the lag in traditional moving average indicators.',
+      solution: 'Built a custom GARCH-based predictive model in R to forecast 30-day volatility windows for major indices using time-series analysis.',
+      impact: 'Achieved an 84% directional accuracy rate, enabling more precise risk assessment and defensive portfolio positioning.'
+    }
+  };
+
+  function openModal(projectId) {
+    const data = projectData[projectId];
+    if (!data) return;
+
+    document.getElementById('modalTitle').textContent = data.title;
+    document.getElementById('modalProblem').textContent = data.problem;
+    document.getElementById('modalSolution').textContent = data.solution;
+    document.getElementById('modalImpact').textContent = data.impact;
+
+    const modal = document.getElementById('projectModal');
+    const content = document.getElementById('modalContent');
+    
+    modal.classList.remove('hidden');
+    setTimeout(() => {
+      content.classList.remove('scale-95', 'opacity-0');
+      content.classList.add('scale-100', 'opacity-100');
+    }, 10);
+  }
+
+  function closeModal() {
+    const modal = document.getElementById('projectModal');
+    const content = document.getElementById('modalContent');
+    
+    content.classList.add('scale-95', 'opacity-0');
+    content.classList.remove('scale-100', 'opacity-100');
+    
+    setTimeout(() => {
+      modal.classList.add('hidden');
+    }, 300);
+  }
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeModal();
+  });
+</script>
+</body></html>
